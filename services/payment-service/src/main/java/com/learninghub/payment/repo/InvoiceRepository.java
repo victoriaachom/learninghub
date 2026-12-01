@@ -14,4 +14,6 @@ public interface InvoiceRepository extends JpaRepository<Invoice, Long> {
     List<Invoice> findByStatusNotOrderByDueDateAscIdAsc(String status);
     Optional<Invoice> findFirstByUsernameAndDescriptionAndStatusNot(String username, String description, String status);
     Optional<Invoice> findFirstByUsernameAndTermId(String username, String termId);
+    List<Invoice> findByUsernameOrderByDueDateAscIdAsc(String username);
+    List<Invoice> findAllByOrderByDueDateAscIdAsc();
 }

@@ -7,6 +7,7 @@ import java.util.stream.Collectors;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
@@ -35,6 +36,10 @@ public class SecurityConfig {
                 .requestMatchers("/api/*/v3/api-docs/**", "/api/*/swagger-ui/**", "/api/*/swagger-ui.html").permitAll()
                 // Ask 45: only students pay; teachers have no tuition at all (admin keeps the school-wide read view)
                 .requestMatchers("/api/payments/pay").hasRole("student")
+                // invoices are created, changed and deleted only by admins; students read their own
+                .requestMatchers(HttpMethod.POST, "/api/payments/invoices/**").hasRole("admin")
+                .requestMatchers(HttpMethod.PUT, "/api/payments/invoices/**").hasRole("admin")
+                .requestMatchers(HttpMethod.DELETE, "/api/payments/invoices/**").hasRole("admin")
                 .requestMatchers("/api/payments/**").hasAnyRole("student", "admin")
                 .anyRequest().authenticated())
             .oauth2ResourceServer(oauth2 -> oauth2

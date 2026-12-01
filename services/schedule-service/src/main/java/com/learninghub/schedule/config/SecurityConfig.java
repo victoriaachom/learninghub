@@ -36,9 +36,10 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers("/actuator/health/**", "/actuator/info").permitAll()
                 .requestMatchers("/api/*/v3/api-docs/**", "/api/*/swagger-ui/**", "/api/*/swagger-ui.html").permitAll()
-                // Ask 46: slots are written only by admins (from the Subjects page); every view and /terms, /sessions are read by any role
-                .requestMatchers(HttpMethod.PUT, "/api/schedule/sessions/**").hasRole("admin")
-                .requestMatchers(HttpMethod.DELETE, "/api/schedule/sessions/**").hasRole("admin")
+                // Ask 46: slots and terms are written only by admins (slots from the Subjects page); every view and /terms, /sessions are read by any role
+                .requestMatchers(HttpMethod.POST, "/api/schedule/sessions/**", "/api/schedule/terms/**").hasRole("admin")
+                .requestMatchers(HttpMethod.PUT, "/api/schedule/sessions/**", "/api/schedule/terms/**").hasRole("admin")
+                .requestMatchers(HttpMethod.DELETE, "/api/schedule/sessions/**", "/api/schedule/terms/**").hasRole("admin")
                 .requestMatchers(HttpMethod.GET, "/api/schedule/**").authenticated()
                 .anyRequest().authenticated())
             .oauth2ResourceServer(oauth2 -> oauth2
